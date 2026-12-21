@@ -102,7 +102,7 @@
     set(st) { this.status = st; this.listeners.forEach(f => f(st)); },
     async init() {
       if (!this.enabled()) { this.set('off'); return; }
-      this.client = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, { auth: { persistSession: true, detectSessionInUrl: true, flowType: 'pkce' } });
+      this.client = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, { auth: { persistSession: true, detectSessionInUrl: true, flowType: 'implicit' } });
       const { data } = await this.client.auth.getSession();
       this.user = data.session?.user || null;
       this.client.auth.onAuthStateChange((_e, session) => { const was = this.user?.id; this.user = session?.user || null; if (this.user && this.user.id !== was) this.pull(); this.set(this.user ? 'ok' : 'signedout'); });
@@ -114,6 +114,10 @@
     async signIn(email) {
       const redirect = location.origin + location.pathname;
       const { error } = await this.client.auth.signInWithOtp({ email, options: { emailRedirectTo: redirect } });
+      if (error) throw error;
+    },
+    async verifyCode(email, token) {
+      const { error } = await this.client.auth.verifyOtp({ email, token, type: 'email' });
       if (error) throw error;
     },
     async signOut() { await this.client.auth.signOut(); this.user = null; this.set('signedout'); },

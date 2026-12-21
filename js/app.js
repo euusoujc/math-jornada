@@ -258,7 +258,8 @@
       <section class="card"><h3>Sincronizar entre aparelhos</h3><p class="soft">${esc(status)}${Sync.user ? ' como ' + esc(Sync.user.email) : ''}.</p>
         ${!cfgOk ? '<p class="small soft">Falta colocar a URL e a chave do Supabase em js/config.js. Enquanto isso, o progresso fica salvo neste aparelho.</p>'
         : Sync.user ? `<div class="row gap"><button class="btn ghost" data-act="sync-now">Sincronizar agora</button><button class="btn ghost" data-act="signout">Sair</button></div>`
-          : `<form class="row gap" data-form="login"><label class="sr" for="email">E-mail</label><input id="email" type="email" required placeholder="seu e-mail" autocomplete="email"><button class="btn primary">Enviar link de acesso</button></form><p class="small soft">Você recebe um link por e-mail. Abra no mesmo aparelho e pronto, sem senha.</p>`}</section>
+          : `<form class="row gap" data-form="login"><label class="sr" for="email">E-mail</label><input id="email" type="email" required placeholder="seu e-mail" autocomplete="email" value="${esc(loginEmail)}"><button class="btn primary">Enviar link de acesso</button></form>
+          ${loginEmail ? `<p class="small soft">Enviamos um e-mail para ${esc(loginEmail)}. Toque no link dele neste aparelho. No app instalado no iPhone/iPad, o link abre no Safari: nesse caso, digite aqui o código de 6 dígitos do e-mail.</p><form class="row gap" data-form="code"><label class="sr" for="code">Código do e-mail</label><input id="code" inputmode="numeric" autocomplete="one-time-code" placeholder="código de 6 dígitos"><button class="btn">Entrar</button></form>` : '<p class="small soft">Você recebe um link por e-mail para entrar, sem senha.</p>'}`}</section>
       <section class="card"><h3>Cronograma</h3>
         <label for="start"><b>Data de início</b></label><input id="start" type="date" value="${st.start}">
         <p><b>Dias de matemática</b></p>${dayBoxes('matDays', st.matDays)}
@@ -269,7 +270,7 @@
   }
 
   // ---------- eventos ----------
-  let installEvt = null;
+  let installEvt = null, loginEmail = '';
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 
   function answer(s, i, v) {
@@ -285,7 +286,8 @@
 
   document.addEventListener('submit', async e => {
     const f = e.target; e.preventDefault();
-    if (f.dataset.form === 'login') { const em = f.querySelector('input').value.trim(); try { await Sync.signIn(em); toast('Link enviado para ' + em); } catch (err) { toast('Não deu: ' + err.message); } return; }
+    if (f.dataset.form === 'login') { const em = f.querySelector('input').value.trim(); try { await Sync.signIn(em); loginEmail = em; toast('Link enviado para ' + em); viewAjustes(); } catch (err) { toast('Não deu: ' + err.message); } return; }
+    if (f.dataset.form === 'code') { try { await Sync.verifyCode(loginEmail, f.querySelector('input').value.trim()); toast('Conectado'); } catch (err) { toast('Código inválido ou expirado'); } return; }
     if (f.dataset.form != null) return answer(cur(), +f.dataset.form, f.querySelector('input').value);
     if (f.dataset.rform != null) { const i = +f.dataset.rform, e2 = viewReview.set[i]; revAnswers[i] = { v: f.querySelector('input').value, ok: EX.check(e2.ans, f.querySelector('input').value) }; viewReview(viewReview.last); math($view); }
   });
