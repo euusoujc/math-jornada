@@ -13,6 +13,7 @@
     uaiFisica: { list: 'PLptGVz3Mchw679BFimyt12FLE0yjoZzlx', title: 'Curso Física 1 / Fundamentos de Mecânica', ch: 'Uai Física' },
     calculo3b1b: { list: 'PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr', title: 'Essence of calculus', ch: '3Blue1Brown' },
     linalg3b1b: { list: 'PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab', title: 'Essence of linear algebra', ch: '3Blue1Brown' },
+    cibele: { url: 'https://www.youtube.com/@CibeleRussoUSP/playlists', title: 'Estatística e Ciência de Dados (playlists do canal)', ch: 'Cibele Russo · ICMC-USP' },
   };
 
   const PHASES = [
@@ -246,6 +247,36 @@
     39: ['Regressão linear simples', 'Regressão por mínimos quadrados', 'Máxima verossimilhança', 'Projeto final: do dado ao modelo'],
   };
 
+  // ---------------- Aulas da Cibele Russo (ICMC-USP) para a fase 9 ----------------
+  // São aulas de disciplina (SME0123 Estatística I e Introdução à Inferência), de 40 min a 1h40. Conferidas uma a uma.
+  const CR = (id, title, dur) => ({ id, title, ch: 'Cibele Russo · aula completa de ' + dur });
+  const CIBELE = {
+    'Espaço amostral e eventos': [CR('cLBNcXACTtA', 'Elementos de probabilidades: espaço amostral e tipos de eventos', '53 min')],
+    'Probabilidade condicional': [CR('8dgWFwRKfBI', 'Independência probabilística e probabilidade condicional', '1h39')],
+    'Independência': [CR('8dgWFwRKfBI', 'Independência probabilística e probabilidade condicional', '1h39')],
+    'Probabilidade total': [CR('8dgWFwRKfBI', 'Independência probabilística e probabilidade condicional', '1h39')],
+    'Teorema de Bayes': [CR('_V9DCH4kxrg', 'Revisão de probabilidades e Naive Bayes, com Python', '32 min')],
+    'Variável aleatória': [CR('mCfpBV7E7bs', 'Variáveis aleatórias discretas e contínuas', '1h31')],
+    'Esperança': [CR('RRE_tL6Bbsg', 'Esperança e variância', '1h32')],
+    'Variância': [CR('RRE_tL6Bbsg', 'Esperança e variância', '1h32')],
+    'Bernoulli e binomial': [CR('OLsIBjpIbeM', 'Principais modelos probabilísticos discretos', '1h35')],
+    'Poisson': [CR('OLsIBjpIbeM', 'Principais modelos probabilísticos discretos', '1h35')],
+    'Variáveis contínuas e densidade': [CR('mCfpBV7E7bs', 'Variáveis aleatórias discretas e contínuas', '1h31')],
+    'Uniforme e exponencial': [CR('E_rnHN7Zxp4', 'Principais modelos contínuos', '1h35')],
+    'Distribuição normal': [CR('NGCnq-a5C0g', 'Distribuição normal e normal padrão', '1h25')],
+    'Padronização (escore z)': [CR('NGCnq-a5C0g', 'Distribuição normal e normal padrão', '1h25')],
+    'Teorema Central do Limite': [CR('TfdpjGTeux8', 'Teorema do Limite Central e exercícios', '1h40'), CR('FoBRxYQmIZg', 'TCL e teste para a média em Python', '18 min')],
+    'Estatística descritiva': [CR('TPnoUvf4Nzo', 'Análise exploratória de dados', '1h48')],
+    'Estimadores': [CR('NoyVz6G2odI', 'Estimação pontual: propriedades dos estimadores', '1h19')],
+    'Intervalo de confiança': [CR('i2pU3jRBBdQ', 'Intervalos de confiança', '1h21')],
+    'Testes de hipótese': [CR('2K3hPwQ3Y68', 'Uma conversa sobre testes de hipóteses', '20 min'), CR('NPEh-FrXLw4', 'Teste t para amostras independentes', '46 min')],
+    'Valor p': [CR('2K3hPwQ3Y68', 'Uma conversa sobre testes de hipóteses', '20 min')],
+    'Regressão linear simples': [CR('b1YSStbQceI', 'Regressão linear simples', '1h23')],
+    'Regressão por mínimos quadrados': [CR('sn9c5_OrKdg', 'Método de mínimos quadrados ordinários', '1h14')],
+    'Máxima verossimilhança': [CR('f6lrVTz368A', 'Estimador de máxima verossimilhança', '1h19')],
+    'Projeto final: do dado ao modelo': [CR('SLBoivUXncQ', 'Regressão logística e MLGs, teoria e Python', '53 min')],
+  };
+
   // ---------------- Fenômenos Mecânicos (UFABC BCJ0204-15) ----------------
   const FIS = [
     { title: 'Grandezas, unidades e análise dimensional', videos: [{ id: 'Yt-R80zFwjY', title: 'COMO aprender FÍSICA do ZERO! (O básico para estudar física)', ch: 'Universo Narrado' }], search: 'grandezas físicas unidades SI análise dimensional aula',
@@ -335,8 +366,8 @@
     const list = titles.map(t => ({ title: t }));
     if (lastOfPhase) { list.length = 4; list.push({ title: 'Revisão geral da fase ' + phase, review: true, reviewPhase: true }); list.push({ title: w === 39 ? 'Prova final' : 'Miniprova da fase ' + phase, exam: true }); }
     else list.push({ title: 'Revisão da semana ' + w, review: true });
-    const pl = phase === 5 ? 'calculo3b1b' : phase === 6 ? 'linalg3b1b' : phase === 7 ? 'calculo3b1b' : 'ferrettoMedio';
-    list.forEach(s => { n++; sessions.push({ ...s, id: 'm' + String(n).padStart(3, '0'), n, track: 'mat', phase, week: w, playlist: pl, pending: !s.review && !s.exam, search: s.title + ' aula' }); });
+    const pl = phase === 5 ? 'calculo3b1b' : phase === 6 ? 'linalg3b1b' : phase === 7 ? 'calculo3b1b' : phase === 9 && w >= 35 ? 'cibele' : 'ferrettoMedio';
+    list.forEach(s => { n++; const v = CIBELE[s.title]; sessions.push({ ...s, id: 'm' + String(n).padStart(3, '0'), n, track: 'mat', phase, week: w, playlist: pl, pending: !s.review && !s.exam, search: (v ? 'Cibele Russo ' : '') + s.title + ' aula', ...(v ? { videos: v } : {}) }); });
   }
   FIS.forEach((s, i) => sessions.push({ ...s, id: 'f' + String(i + 1).padStart(2, '0'), n: i + 1, track: 'fis', phase: 'F', week: Math.floor(i / 3) + 1, playlist: 'uaiFisica' }));
 

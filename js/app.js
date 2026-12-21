@@ -248,7 +248,7 @@
     const vids = (s.videos || []).map(v => `<figure class="video"><button class="ytthumb" data-act="yt" data-id="${v.id}" aria-label="Assistir: ${esc(v.title)}" style="background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)"><span class="playbtn">${icon.play}</span></button><figcaption><b>${esc(v.title)}</b><small>${esc(v.ch)} · <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">abrir no YouTube</a></small></figcaption></figure>`).join('');
     const search = `https://www.youtube.com/results?search_query=${encodeURIComponent(s.search || s.title)}`;
     return `${vids || `<div class="card outline"><p>${s.pending ? 'Esta sessão ainda vai receber um vídeo escolhido a dedo.' : 'Ainda não escolhi um vídeo específico para este tópico.'} Enquanto isso, use a playlist do curso ou a busca abaixo.</p></div>`}
-      <div class="links"><a class="btn ghost" href="https://www.youtube.com/playlist?list=${pl.list}" target="_blank" rel="noopener">Playlist: ${esc(pl.title)} · ${esc(pl.ch)}</a><a class="btn ghost" href="${search}" target="_blank" rel="noopener">Buscar "${esc(s.search || s.title)}" no YouTube</a></div>`;
+      <div class="links"><a class="btn ghost" href="${pl.url || 'https://www.youtube.com/playlist?list=' + pl.list}" target="_blank" rel="noopener">Playlist: ${esc(pl.title)} · ${esc(pl.ch)}</a><a class="btn ghost" href="${search}" target="_blank" rel="noopener">Buscar "${esc(s.search || s.title)}" no YouTube</a></div>`;
   }
 
   function tabBody(s) {
@@ -329,7 +329,7 @@
         <p><b>Dias de Fenômenos Mecânicos</b></p>${dayBoxes('fisDays', st.fisDays)}</section>
       <section class="card"><h3>Instalar como aplicativo</h3><p class="soft">No Android (Chrome): menu ⋮ → <b>Instalar app</b>. No iPhone/iPad (Safari): botão Compartilhar → <b>Adicionar à Tela de Início</b>. No computador (Chrome ou Edge): ícone de instalar na barra de endereço.</p>${installEvt ? '<button class="btn primary" data-act="install">Instalar agora</button>' : ''}</section>
       <section class="card"><h3>Cópia de segurança</h3><div class="row gap"><button class="btn ghost" data-act="export">Baixar meu progresso</button><label class="btn ghost">Importar arquivo<input type="file" accept="application/json" data-act="import" hidden></label></div></section>
-      <section class="card"><h3>Sobre os conteúdos</h3><p class="soft small">Os vídeos são de professores do YouTube (Professor Ferretto, Uai Física, Universo Narrado, 3Blue1Brown e outros), conferidos um a um. Fenômenos Mecânicos segue a ementa da UFABC (BCJ0204-15).</p></section>`;
+      <section class="card"><h3>Sobre os conteúdos</h3><p class="soft small">Os vídeos são de professores do YouTube (Professor Ferretto, Uai Física, Universo Narrado, Cibele Russo do ICMC-USP, 3Blue1Brown e outros), conferidos um a um. Fenômenos Mecânicos segue a ementa da UFABC (BCJ0204-15).</p></section>`;
   }
 
   // ---------- eventos ----------
