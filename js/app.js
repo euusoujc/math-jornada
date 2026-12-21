@@ -117,6 +117,7 @@
   function sessionCard(s, label) {
     const blocks = s.review || s.exam ? [[s.exam ? '60 min' : '45 min', s.exam ? 'Prova com 15 questões' : 'Lista de revisão com 12 questões', s.exam ? '70% ou mais marca a fase como dominada' : 'Mistura tudo o que foi visto']]
       : s.pending ? [['60 min', 'Vídeo e exercícios', 'O conteúdo completo desta sessão entra no site antes de você chegar aqui']]
+        : !s.idea && s.videos?.length ? [['5 min', 'Revisão rápida', 'Questões de sessões anteriores, se houver'], ['45 min', 'Aula: ' + s.videos[0].title, s.videos[0].ch + '. Dá para assistir em partes'], ['10 min', 'Registro', 'Anote o que entendeu e dê uma nota de 1 a 5']]
         : [['5 min', 'Revisão rápida', 'Questões de sessões anteriores, se houver'], ['15 min', s.videos?.length ? 'Vídeo: ' + s.videos[0].title : 'Vídeo', s.videos?.length ? s.videos[0].ch : 'Playlist do curso e busca no YouTube'], ['10 min', 'Ideia central', 'Explicação curta com exemplo'], ['25 min', 'Exercícios', '10 questões em 3 níveis, com correção na hora'], ['5 min', 'Registro', 'Nota de 1 a 5 para o quanto entendeu']];
     return `<section class="card today">
       <div class="row between"><span class="eyebrow">${label} · ${esc(phaseName(s))}</span><span class="mono soft">nº ${s.n}${s.track === 'mat' ? ' de 234' : ' de 18'}</span></div>

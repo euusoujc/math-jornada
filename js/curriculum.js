@@ -367,7 +367,7 @@
     if (lastOfPhase) { list.length = 4; list.push({ title: 'Revisão geral da fase ' + phase, review: true, reviewPhase: true }); list.push({ title: w === 39 ? 'Prova final' : 'Miniprova da fase ' + phase, exam: true }); }
     else list.push({ title: 'Revisão da semana ' + w, review: true });
     const pl = phase === 5 ? 'calculo3b1b' : phase === 6 ? 'linalg3b1b' : phase === 7 ? 'calculo3b1b' : phase === 9 && w >= 35 ? 'cibele' : 'ferrettoMedio';
-    list.forEach(s => { n++; const v = CIBELE[s.title]; sessions.push({ ...s, id: 'm' + String(n).padStart(3, '0'), n, track: 'mat', phase, week: w, playlist: pl, pending: !s.review && !s.exam, search: (v ? 'Cibele Russo ' : '') + s.title + ' aula', ...(v ? { videos: v } : {}) }); });
+    list.forEach(s => { n++; const v = CIBELE[s.title]; sessions.push({ ...s, id: 'm' + String(n).padStart(3, '0'), n, track: 'mat', phase, week: w, playlist: pl, pending: !s.review && !s.exam && !v, search: (v ? 'Cibele Russo ' : '') + s.title + ' aula', ...(v ? { videos: v } : {}) }); });
   }
   FIS.forEach((s, i) => sessions.push({ ...s, id: 'f' + String(i + 1).padStart(2, '0'), n: i + 1, track: 'fis', phase: 'F', week: Math.floor(i / 3) + 1, playlist: 'uaiFisica' }));
 
