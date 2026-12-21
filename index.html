@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Base &amp; Cálculo · jornada de matemática</title>
+<meta name="description" content="Cronograma de estudo de matemática, do básico ao cálculo para ciência de dados, com física.">
+<meta name="theme-color" content="#0E1430">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="vendor/katex.min.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="side" aria-label="Menu">
+    <a class="brand" href="#/hoje"><span class="logo" aria-hidden="true">∫</span><span><b>Base &amp; Cálculo</b><small>jornada de matemática</small></span></a>
+    <div class="navlinks" id="nav"></div>
+    <div class="streak" id="streak"></div>
+  </nav>
+  <main id="view" tabindex="-1"></main>
+</div>
+<nav class="bottom" id="bottomnav" aria-label="Menu"></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="vendor/katex.min.js" defer></script>
+<script src="vendor/auto-render.min.js" defer></script>
+<script src="vendor/supabase.js" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/curriculum.js" defer></script>
+<script src="js/exercises.js" defer></script>
+<script src="js/store.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
