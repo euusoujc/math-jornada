@@ -259,7 +259,7 @@
         ${!cfgOk ? '<p class="small soft">Falta colocar a URL e a chave do Supabase em js/config.js. Enquanto isso, o progresso fica salvo neste aparelho.</p>'
         : Sync.user ? `<div class="row gap"><button class="btn ghost" data-act="sync-now">Sincronizar agora</button><button class="btn ghost" data-act="signout">Sair</button></div>`
           : `<form class="row gap" data-form="login"><label class="sr" for="email">E-mail</label><input id="email" type="email" required placeholder="seu e-mail" autocomplete="email" value="${esc(loginEmail)}"><button class="btn primary">Enviar link de acesso</button></form>
-          ${loginEmail ? `<p class="small soft">Enviamos um e-mail para ${esc(loginEmail)}. Toque no link dele neste aparelho. No app instalado no iPhone/iPad, o link abre no Safari: nesse caso, digite aqui o código de 6 dígitos do e-mail.</p><form class="row gap" data-form="code"><label class="sr" for="code">Código do e-mail</label><input id="code" inputmode="numeric" autocomplete="one-time-code" placeholder="código de 6 dígitos"><button class="btn">Entrar</button></form>` : '<p class="small soft">Você recebe um link por e-mail para entrar, sem senha.</p>'}`}</section>
+          ${loginEmail ? `<p class="small soft">Enviamos um e-mail para ${esc(loginEmail)}. Toque no link dele neste aparelho. Se o app estiver instalado, abra o link no mesmo navegador em que você instalou (no Android, o Chrome).</p>` : '<p class="small soft">Você recebe um link por e-mail para entrar, sem senha.</p>'}`}</section>
       <section class="card"><h3>Cronograma</h3>
         <label for="start"><b>Data de início</b></label><input id="start" type="date" value="${st.start}">
         <p><b>Dias de matemática</b></p>${dayBoxes('matDays', st.matDays)}
